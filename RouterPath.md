@@ -6,7 +6,7 @@ The RouterPath Class is a helper class that transforms delimited string (assumin
 
 ## Constructor 
 - accepts a string.
-Parses the string using php's native function _parse_url _ and assigns this as the class's _queryString_ property. The queryString expects two associative keys from this, namely 'path' and 'query'. Path is the string before '?' and query is the list of name=value pairs that follows after '?' and is separated by '&'.
+Parses the string using php's native function _parse_url_ and assigns this as the class's _queryString_ property. The queryString expects two associative keys from this, namely 'path' and 'query'. Path is the string before '?' and query is the list of name=value pairs that follows after '?' and is separated by '&'.
 
 - if _path_ is set on _queryString_, the property _actions_ is assigned as the list of strings separated by '/' in the value of _path_, else this is default to an empty array.
 
