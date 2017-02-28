@@ -61,3 +61,34 @@ if(!defined('URL'))
 ```
 - as much as possible, do not edit the following lines as these constants are used by the application everytime to include another file
 
+## Required files
+```
+require( ROOT . DS . 'Config' . DS . 'defaults.php');
+require( LIB . DS . 'Router.php');
+```
+### Defauts.php
+- the file allows user to define custom constants 
+### Router.php
+- the Class that parses the url into routes. Consumable by Controller Classes
+
+## Query String
+```
+$queryString = urldecode(str_replace(URL.'/' , '', $_SERVER["REQUEST_URI"]));  
+
+$MyRouter = new Ulap\Router($queryString); 
+```
+- the string that we are interested in is the string following your application's url.
+- this is the argument needed by the Router Class
+
+## Exception Handler 
+```
+$MyRouter->ExceptionHandler = new ApiErrorHandler();
+```
+- the router class accepts a property **_ExceptionHandler_**. This is a class that handles exception thrown by Router Class. You can leave this undefined as the application's default exception handler is already defined.
+
+## Initializing route
+```
+$MyRouter->route();   
+```
+- this method initiates the route routine.
+
