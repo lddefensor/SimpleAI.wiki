@@ -1,11 +1,11 @@
 This is the landing action of the framework. Using Apache's mod_rewrite, all requests to the application is handled by index.php.
 
 ## Application's .htaccess 
-   `<IfModule mod_rewrite.c>`
-         `RewriteEngine on`
-         `RewriteRule    ^$    webroot/    [L]`
-         `RewriteRule    (.*) webroot/$1    [L]`
-   `</IfModule>`
+`    <IfModule mod_rewrite.c>`
+`        RewriteEngine on`
+`        RewriteRule    ^$    webroot/    [L]`
+`        RewriteRule    (.*) webroot/$1    [L]`
+`    </IfModule>`
 - all urls are routed to webroot
 
 ## webroot's .htaccess 
