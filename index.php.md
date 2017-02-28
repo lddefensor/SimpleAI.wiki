@@ -2,25 +2,25 @@ This is the landing action of the framework. Using Apache's mod_rewrite, all req
 
 ## Application's .htaccess 
 `
-<IfModule mod_rewrite.c> 
-    RewriteEngine on
-    RewriteRule    ^$    webroot/    [L]
-    RewriteRule    (.*) webroot/$1    [L]
-</IfModule>
+   <IfModule mod_rewrite.c> 
+         RewriteEngine on
+        RewriteRule    ^$    webroot/    [L]
+         RewriteRule    (.*) webroot/$1    [L]
+    
+   </IfModule>
 `
 - all urls are routed to webroot
 
 ## webroot's .htaccess 
-`<IfModule mod_rewrite.c> `
-    
-    `RewriteEngine On`
-    `RewriteCond %{REQUEST_FILENAME} !-d`
-    `RewriteCond %{REQUEST_FILENAME} !-f `
-	`RewriteCond %{REQUEST_URI} !^.*\.(jpg|css|js|gif|png|ico|js|html)$ [NC] `
-	
-    `RewriteRule ^(.*)$ index.php?/ [QSA,L]  `
-    
-`</IfModule>`
+`
+   <IfModule mod_rewrite.c> 
+      RewriteEngine On
+      RewriteCond %{REQUEST_FILENAME} !-d
+      RewriteCond %{REQUEST_FILENAME} !-f
+      RewriteCond %{REQUEST_URI} !^.*\.(jpg|css|js|gif|png|ico|js|html)$ [NC]
+      RewriteRule ^(.*)$ index.php?/ [QSA,L] 
+   </IfModule>
+`
 - all files not defined in **jpg|css|js|gif|png|ico|js|html** are processed by index.php
 
 ## Displaying Errors during Development
