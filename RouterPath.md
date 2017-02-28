@@ -1,6 +1,6 @@
 ## Namespace and Path
-- **namespace** Ulap\Helpers
-- **path** LIB . DS . 'Helpers' . DS . 'RoutePath.php'
+- **namespace**: Ulap\Helpers
+- **path**: LIB . DS . 'Helpers' . DS . 'RoutePath.php'
 
 The RouterPath Class is a helper class that transforms delimited string (assuming to be the path that follows after Application's URL) into the following:
 * Controller Name
