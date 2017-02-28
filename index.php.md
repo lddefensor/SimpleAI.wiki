@@ -23,10 +23,10 @@ This is the landing action of the framework. Using Apache's mod_rewrite, all req
 - all files not defined in **jpg|css|js|gif|png|ico|js|html** are processed by index.php
 
 ## Displaying Errors during Development
-`
+```
 error_reporting(E_ALL); // TODO Change to 0 on production MODE
 ini_set("display_errors", "on"); // TODO Change to off on production mode
-`
+```
 - the first two lines of index.php allows displaying of errors. This is important during development phase. Developers should simply update the first two lines to disable displaying of errors.
 
 
