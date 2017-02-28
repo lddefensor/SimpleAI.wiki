@@ -29,4 +29,35 @@ ini_set("display_errors", "on"); // TODO Change to off on production mode
 ```
 - the first two lines of index.php allows displaying of errors. This is important during development phase. Developers should simply update the first two lines to disable displaying of errors.
 
+## headers
+```
+header("Access-Control-Allow-Origin: *");
+header('Access-Control-Allow-Methods: GET, POST');  
+header("Access-Control-Allow-Headers: Origin, X-Requested-With, Content-Type, Accept");  
+```
+- the next lines allow HTTP CORS. for applications that uses the framework as restful API's this is important. Otherwise, developers can comment these lines.
+
+## Initial Constants
+```
+if (!defined('DS'))	
+	define('DS', DIRECTORY_SEPARATOR);
+
+$FILE = __FILE__;
+
+if (!defined('ROOT')) 
+	define('ROOT',  dirname($FILE, 2)); 
+
+if(!defined('APP_ROOT'))
+	define('APP_ROOT', ROOT. DS. 'Ulap');
+
+if(!defined('LIB'))
+	define('LIB', APP_ROOT. DS. 'Lib'); 
+ 
+ 
+//URL is usually the container of the ROOT
+$URL = str_replace(dirname($FILE, 3) . DS, '', ROOT);
+if(!defined('URL'))
+	define('URL',  '/'.$URL);
+```
+- as much as possible, do not edit the following lines as these constants are used by the application everytime to include another file
 
